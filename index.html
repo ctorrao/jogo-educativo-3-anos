@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Seis mini-jogos para crianças de 3 anos: cores, números, contar, formas, animais e pares. Com voz em português, estrelas e confete — sem tempo limite e sem perder, só tentar outra vez." />
+    <meta name="description" content="Doze mini-jogos para crianças de 3 anos: cores, números, contar, formas, animais, pares, letras, tamanhos, sons, frutas e comidas, emoções e veículos. Com voz em português, estrelas e confete — sem tempo limite e sem perder, só tentar outra vez." />
     <!-- PWA: instalável no ecrã principal e jogável offline.
          O manifesto e os ícones vivem em assets/; o service worker
          é o sw.js na raiz do site, ao lado deste ficheiro. -->
@@ -167,7 +167,7 @@
       }
       .change-name-btn:active { transform: translateY(2px); }
 
-      .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
       .menu-card {
         border: none; cursor: pointer; border-radius: 32px;
         padding: 26px 14px 22px; color: #fff; text-align: center;
@@ -175,12 +175,12 @@
         box-shadow: 0 8px 0 var(--card-shadow);
         transition: transform .14s ease, box-shadow .14s ease;
         display: flex; flex-direction: column; align-items: center; gap: 8px;
-        min-height: 210px; justify-content: center;
+        min-height: 196px; justify-content: center;
       }
       .menu-card:hover { transform: translateY(-4px) rotate(-.6deg); }
       .menu-card:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--card-shadow); }
-      .menu-card .art { height: 92px; display: grid; place-items: center; }
-      .menu-card .art svg { height: 92px; width: auto; }
+      .menu-card .art { height: 80px; display: grid; place-items: center; }
+      .menu-card .art svg { height: 80px; width: auto; }
       .menu-card .name { font-size: clamp(1.5rem, 4.6vw, 2rem); font-weight: 700; line-height: 1; }
       .menu-card .desc { font-family: "Nunito", sans-serif; font-weight: 800; font-size: .98rem; opacity: .92; }
       .card-colors { background: linear-gradient(160deg, #ef476f, #e63946); }
@@ -189,6 +189,12 @@
       .card-shapes { background: linear-gradient(160deg, #9d4edd, #6a1fb8); }
       .card-animals { background: linear-gradient(160deg, #ff9f1c, #f4840b); }
       .card-pairs { background: linear-gradient(160deg, #ff70a6, #e75480); }
+      .card-letters { background: linear-gradient(160deg, #0077b6, #023e8a); }
+      .card-sizes { background: linear-gradient(160deg, #40916c, #1b6a4a); }
+      .card-sounds { background: linear-gradient(160deg, #b5179e, #7209b7); }
+      .card-foods { background: linear-gradient(160deg, #e5383b, #a4133c); }
+      .card-emotions { background: linear-gradient(160deg, #f77f00, #dc2f02); }
+      .card-vehicles { background: linear-gradient(160deg, #4361ee, #3a0ca3); }
 
       .level-row {
         margin: 28px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
@@ -311,6 +317,24 @@
         background: var(--bubble); box-shadow: 0 8px 0 var(--card-shadow);
         font-size: clamp(3.8rem, 14vw, 6rem); line-height: 1;
       }
+      .option.letter-opt {
+        background: var(--bubble); box-shadow: 0 8px 0 var(--card-shadow);
+        font-family: "Fredoka", sans-serif; font-weight: 700; line-height: 1;
+        font-size: clamp(4.2rem, 15vw, 6.4rem);
+      }
+      .option.face-opt, .option.size-opt {
+        background: var(--bubble); box-shadow: 0 8px 0 var(--card-shadow);
+        padding: 10px;
+      }
+      .option.face-opt svg { width: 94%; height: 94%; display: block; }
+      .size-inner {
+        width: 100%; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .size-inner.bottom { align-items: flex-end; }
+      .size-inner svg { display: block; }
+      .size-inner .size-shape { display: block; }
+      .prompt-emoji { font-size: 1.15em; }
 
       /* ---------- memory pairs ---------- */
       .memory-grid {
@@ -392,9 +416,9 @@
       @media (max-width: 640px) {
         main { padding: 14px 14px 80px; }
         .menu { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-        .menu-card { min-height: 168px; padding: 18px 10px 16px; gap: 6px; }
-        .menu-card .art { height: 68px; }
-        .menu-card .art svg { height: 68px; }
+        .menu-card { min-height: 158px; padding: 16px 10px 14px; gap: 6px; }
+        .menu-card .art { height: 60px; }
+        .menu-card .art svg { height: 60px; }
         .menu-card .name { font-size: 1.45rem; }
         .menu-card .desc { font-size: .88rem; }
         .memory-grid { gap: 14px; }
@@ -561,6 +585,106 @@
               <span class="desc" style="display:block">Encontra os iguais</span>
             </span>
           </button>
+
+          <button class="menu-card card-letters" data-game="letters" aria-label="Jogar às letras">
+            <span class="art" aria-hidden="true">
+              <svg viewBox="0 0 140 100">
+                <text x="2" y="78" font-family="Fredoka, sans-serif" font-weight="700" font-size="72" fill="#ffd60a">A</text>
+                <text x="50" y="78" font-family="Fredoka, sans-serif" font-weight="700" font-size="72" fill="#ff70a6">B</text>
+                <text x="96" y="78" font-family="Fredoka, sans-serif" font-weight="700" font-size="72" fill="#2ec4a6">C</text>
+              </svg>
+            </span>
+            <span>
+              <span class="name">Letras</span>
+              <span class="desc" style="display:block">Onde está a letra A?</span>
+            </span>
+          </button>
+
+          <button class="menu-card card-sizes" data-game="sizes" aria-label="Jogar aos tamanhos">
+            <span class="art" aria-hidden="true">
+              <svg viewBox="0 0 140 100">
+                <circle cx="42" cy="54" r="34" fill="#ffd60a"/>
+                <circle cx="98" cy="68" r="19" fill="#ffffff"/>
+                <circle cx="112" cy="28" r="11" fill="#ffadad"/>
+                <circle cx="32" cy="48" r="3.6" fill="#22304a"/><circle cx="52" cy="48" r="3.6" fill="#22304a"/>
+                <path d="M33 62 Q42 69 51 62" stroke="#22304a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>
+              <span class="name">Tamanhos</span>
+              <span class="desc" style="display:block">Grande ou pequeno?</span>
+            </span>
+          </button>
+
+          <button class="menu-card card-sounds" data-game="sounds" aria-label="Jogar aos sons">
+            <span class="art" aria-hidden="true">
+              <svg viewBox="0 0 140 100" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round">
+                <path d="M24 40 L44 40 L70 20 L70 80 L44 60 L24 60 Z" fill="#ffffff" stroke="none"/>
+                <path d="M84 34 a22 22 0 0 1 0 32"/>
+                <path d="M98 24 a36 36 0 0 1 0 52"/>
+                <circle cx="122" cy="78" r="7" fill="#ffd60a" stroke="none"/>
+                <path d="M129 78 L129 48" stroke="#ffd60a"/>
+              </svg>
+            </span>
+            <span>
+              <span class="name">Sons</span>
+              <span class="desc" style="display:block">Quem faz este som?</span>
+            </span>
+          </button>
+
+          <button class="menu-card card-foods" data-game="foods" aria-label="Jogar às frutas e comidas">
+            <span class="art" aria-hidden="true">
+              <svg viewBox="0 0 140 100">
+                <path d="M52 30 Q54 14 70 9" stroke="#7a4a21" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M56 20 Q74 2 92 13 Q83 32 62 30 Z" fill="#2ec4a6"/>
+                <path d="M52 36 C41 24 14 28 11 52 C8 78 32 96 44 94 C49 93 55 93 60 94 C72 96 96 78 93 52 C90 28 63 24 52 36 Z" fill="#ffffff"/>
+                <circle cx="112" cy="66" r="24" fill="#ffb703"/>
+                <path d="M112 42 Q114 32 124 29" stroke="#7a4a21" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <circle cx="42" cy="54" r="3.4" fill="#22304a"/><circle cx="62" cy="54" r="3.4" fill="#22304a"/>
+                <path d="M43 64 Q52 70 61 64" stroke="#22304a" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>
+              <span class="name">Frutas</span>
+              <span class="desc" style="display:block">Frutas e comidas</span>
+            </span>
+          </button>
+
+          <button class="menu-card card-emotions" data-game="emotions" aria-label="Jogar às emoções">
+            <span class="art" aria-hidden="true">
+              <svg viewBox="0 0 140 100">
+                <circle cx="48" cy="52" r="38" fill="#ffd93d"/>
+                <circle cx="35" cy="46" r="4" fill="#22304a"/><circle cx="61" cy="46" r="4" fill="#22304a"/>
+                <path d="M33 62 Q48 78 63 62" stroke="#22304a" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+                <circle cx="27" cy="60" r="6.5" fill="#ffadad"/><circle cx="69" cy="60" r="6.5" fill="#ffadad"/>
+                <circle cx="106" cy="58" r="27" fill="#ffffff"/>
+                <circle cx="97" cy="53" r="3.2" fill="#22304a"/><circle cx="115" cy="53" r="3.2" fill="#22304a"/>
+                <ellipse cx="106" cy="69" rx="6" ry="8" fill="#22304a"/>
+              </svg>
+            </span>
+            <span>
+              <span class="name">Emoções</span>
+              <span class="desc" style="display:block">Quem está feliz?</span>
+            </span>
+          </button>
+
+          <button class="menu-card card-vehicles" data-game="vehicles" aria-label="Jogar aos veículos">
+            <span class="art" aria-hidden="true">
+              <svg viewBox="0 0 150 100">
+                <path d="M18 68 L26 44 Q28 36 38 35 L52 34 L66 16 Q70 10 80 10 L104 10 Q112 10 117 17 L128 34 L134 36 Q142 38 142 48 L142 68 Q142 74 135 74 L126 74 A15 15 0 0 0 96 74 L58 74 A15 15 0 0 0 28 74 L24 74 Q18 74 18 68 Z" fill="#ffd60a"/>
+                <path d="M60 33 L72 18 L88 18 L88 33 Z" fill="#bfe8ff"/>
+                <path d="M94 18 L104 18 Q108 18 111 22 L119 33 L94 33 Z" fill="#bfe8ff"/>
+                <circle cx="43" cy="74" r="13" fill="#22304a"/><circle cx="43" cy="74" r="6" fill="#ffffff"/>
+                <circle cx="111" cy="74" r="13" fill="#22304a"/><circle cx="111" cy="74" r="6" fill="#ffffff"/>
+                <circle cx="34" cy="56" r="3.4" fill="#22304a"/>
+                <path d="M26 64 Q34 69 42 64" stroke="#22304a" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>
+              <span class="name">Veículos</span>
+              <span class="desc" style="display:block">Carro, avião, barco…</span>
+            </span>
+          </button>
         </div>
 
         <div class="level-row">
@@ -571,7 +695,7 @@
           </div>
           <button class="change-name-btn" id="changeNameBtn" type="button">Mudar nome</button>
         </div>
-        <p class="parent-note">Os jogos de escolha têm sempre 5 opções. Fácil: números de 1 a 5 e 2 pares. Mais difícil: números até 10, mais cores e formas, sons dos animais e 3 pares. Sem tempo limite e sem perder — só tentar outra vez.</p>
+        <p class="parent-note">Os jogos de escolha têm sempre 5 opções. Fácil: números de 1 a 5, letras, grande/pequeno, sons, frutas, emoções, veículos e 2 pares. Mais difícil: números até 10, letras com palavras, comparações (maior, mais alto, mais comprido), sons da mesma família, mais comidas, emoções e veículos, e 3 pares. Sem tempo limite e sem perder — só tentar outra vez.</p>
 
         <div class="install-card hidden" id="installCard">
           <p id="installText">Instala o jogo no telemóvel ou tablet para abrir como uma app, mesmo sem internet.</p>
@@ -685,6 +809,88 @@
         { name: "flor", plural: "flores", emoji: "🌸" }
       ];
 
+
+      var LETTERS_EASY = ["A", "B", "C", "D", "E", "F", "G", "I", "M", "O", "P", "S", "T", "U"];
+      var LETTER_WORDS = [
+        { letter: "A", word: "avião",     emoji: "✈️" },
+        { letter: "B", word: "bola",      emoji: "⚽" },
+        { letter: "C", word: "cão",       emoji: "🐶" },
+        { letter: "D", word: "dado",      emoji: "🎲" },
+        { letter: "E", word: "elefante",  emoji: "🐘" },
+        { letter: "F", word: "flor",      emoji: "🌸" },
+        { letter: "G", word: "gato",      emoji: "🐱" },
+        { letter: "L", word: "leão",      emoji: "🦁" },
+        { letter: "M", word: "maçã",      emoji: "🍎" },
+        { letter: "P", word: "pato",      emoji: "🦆" },
+        { letter: "R", word: "rato",      emoji: "🐭" },
+        { letter: "S", word: "sol",       emoji: "☀️" },
+        { letter: "T", word: "tartaruga", emoji: "🐢" },
+        { letter: "U", word: "uvas",      emoji: "🍇" },
+        { letter: "V", word: "vaca",      emoji: "🐮" }
+      ];
+      var FOODS = [
+        { name: "maçã",      article: "a", emoji: "🍎", fruit: true },
+        { name: "banana",    article: "a", emoji: "🍌", fruit: true },
+        { name: "laranja",   article: "a", emoji: "🍊", fruit: true },
+        { name: "morango",   article: "o", emoji: "🍓", fruit: true },
+        { name: "uvas",      article: "as", emoji: "🍇", fruit: true },
+        { name: "pera",      article: "a", emoji: "🍐", fruit: true },
+        { name: "melancia",  article: "a", emoji: "🍉", fruit: true },
+        { name: "limão",     article: "o", emoji: "🍋", fruit: true },
+        { name: "ananás",    article: "o", emoji: "🍍", fruit: true },
+        { name: "cereja",    article: "a", emoji: "🍒", fruit: true },
+        { name: "pêssego",   article: "o", emoji: "🍑", fruit: true },
+        { name: "kiwi",      article: "o", emoji: "🥝", fruit: true },
+        { name: "cenoura",   article: "a", emoji: "🥕", fruit: false },
+        { name: "pão",       article: "o", emoji: "🍞", fruit: false },
+        { name: "queijo",    article: "o", emoji: "🧀", fruit: false },
+        { name: "ovo",       article: "o", emoji: "🥚", fruit: false },
+        { name: "leite",     article: "o", emoji: "🥛", fruit: false },
+        { name: "bolo",      article: "o", emoji: "🎂", fruit: false },
+        { name: "gelado",    article: "o", emoji: "🍦", fruit: false },
+        { name: "pipocas",   article: "as", emoji: "🍿", fruit: false }
+      ];
+      var VEHICLES_EASY = [
+        { name: "carro",     article: "o", emoji: "🚗" },
+        { name: "autocarro", article: "o", emoji: "🚌" },
+        { name: "comboio",   article: "o", emoji: "🚂" },
+        { name: "avião",     article: "o", emoji: "✈️" },
+        { name: "barco",     article: "o", emoji: "⛵" },
+        { name: "bicicleta", article: "a", emoji: "🚲" }
+      ];
+      var VEHICLES_HARD_EXTRA = [
+        { name: "mota",       article: "a", emoji: "🏍️" },
+        { name: "helicóptero", article: "o", emoji: "🚁" },
+        { name: "camião",     article: "o", emoji: "🚚" },
+        { name: "trator",     article: "o", emoji: "🚜" },
+        { name: "ambulância", article: "a", emoji: "🚑" },
+        { name: "táxi",       article: "o", emoji: "🚕" },
+        { name: "foguete",    article: "o", emoji: "🚀" }
+      ];
+      /* No fácil os alvos são as quatro emoções pedidas (feliz, triste,
+         zangada, surpreendida); a assustada entra como opção extra para
+         chegarmos às 5. No difícil entram também cansada e apaixonada. */
+      var EMOTIONS_EASY_TARGETS = ["feliz", "triste", "zangada", "surpreendida"];
+      var EMOTIONS_EASY_POOL = EMOTIONS_EASY_TARGETS.concat(["assustada"]);
+      var EMOTIONS_HARD_POOL = EMOTIONS_EASY_POOL.concat(["cansada", "apaixonada"]);
+      var SOUND_SOURCES = [
+        { key: "cao",       name: "cão",       article: "o", emoji: "🐶", cat: "animal" },
+        { key: "gato",      name: "gato",      article: "o", emoji: "🐱", cat: "animal" },
+        { key: "vaca",      name: "vaca",      article: "a", emoji: "🐮", cat: "animal" },
+        { key: "pato",      name: "pato",      article: "o", emoji: "🦆", cat: "animal" },
+        { key: "porco",     name: "porco",     article: "o", emoji: "🐷", cat: "animal" },
+        { key: "galo",      name: "galo",      article: "o", emoji: "🐓", cat: "animal" },
+        { key: "carro",     name: "carro",     article: "o", emoji: "🚗", cat: "veiculo" },
+        { key: "comboio",   name: "comboio",   article: "o", emoji: "🚂", cat: "veiculo" },
+        { key: "bicicleta", name: "bicicleta", article: "a", emoji: "🚲", cat: "veiculo" },
+        { key: "barco",     name: "barco",     article: "o", emoji: "⛵", cat: "veiculo" },
+        { key: "aviao",     name: "avião",     article: "o", emoji: "✈️", cat: "veiculo" },
+        { key: "tambor",    name: "tambor",    article: "o", emoji: "🥁", cat: "musica" },
+        { key: "piano",     name: "piano",     article: "o", emoji: "🎹", cat: "musica" },
+        { key: "trompete",  name: "trompete",  article: "o", emoji: "🎺", cat: "musica" },
+        { key: "guitarra",  name: "guitarra",  article: "a", emoji: "🎸", cat: "musica" }
+      ];
+
       /* ---------------- state ---------------- */
       var state = {
         name: "",
@@ -697,6 +903,8 @@
         lastTargetKey: null,
         counted: 0,
         countTotal: 0,
+        promptSoundKey: null,
+        soundToken: 0,
         roundId: 0
       };
 
@@ -855,6 +1063,110 @@
         [523.25, 523.25, 523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, i * 0.15, 0.4, "triangle", 0.17); });
       }
 
+
+      function glide(f1, f2, start, dur, type, vol) {
+        if (!state.sound) return;
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        var osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type || "sine";
+        var t = ctx.currentTime + start;
+        osc.frequency.setValueAtTime(Math.max(30, f1), t);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + dur);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + dur + 0.05);
+      }
+      function noiseBurst(start, dur, vol, filterFreq) {
+        if (!state.sound) return;
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+        var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = buffer.getChannelData(0);
+        for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        var src = ctx.createBufferSource();
+        src.buffer = buffer;
+        var filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = filterFreq || 1200;
+        var gain = ctx.createGain();
+        var t = ctx.currentTime + start;
+        gain.gain.setValueAtTime(vol || 0.12, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        src.start(t);
+      }
+      /* Cada som é sintetizado aqui mesmo (sem ficheiros): ladridos,
+         miados, buzinas e instrumentos simples de distinguir. */
+      function playSourceSound(key) {
+        if (!state.sound) return;
+        ensureAudio();
+        if (key === "cao") {
+          glide(430, 180, 0, 0.13, "square", 0.14);
+          glide(430, 180, 0.24, 0.13, "square", 0.14);
+          noiseBurst(0, 0.1, 0.05, 900);
+          noiseBurst(0.24, 0.1, 0.05, 900);
+        } else if (key === "gato") {
+          glide(600, 920, 0, 0.22, "triangle", 0.18);
+          glide(920, 500, 0.22, 0.34, "triangle", 0.18);
+        } else if (key === "vaca") {
+          glide(175, 125, 0, 0.85, "sawtooth", 0.11);
+          glide(88, 64, 0, 0.85, "triangle", 0.13);
+        } else if (key === "pato") {
+          [0, 0.2, 0.4].forEach(function (t) { glide(340, 190, t, 0.13, "square", 0.12); });
+        } else if (key === "porco") {
+          [0, 0.28].forEach(function (t) {
+            glide(240, 130, t, 0.16, "sawtooth", 0.13);
+            noiseBurst(t, 0.12, 0.05, 700);
+          });
+        } else if (key === "galo") {
+          [659, 880, 784, 1175].forEach(function (f, i) { tone(f, i * 0.16, 0.24, "triangle", 0.16); });
+        } else if (key === "carro") {
+          [0, 0.34].forEach(function (t) {
+            tone(370, t, 0.24, "square", 0.07);
+            tone(466, t, 0.24, "square", 0.07);
+          });
+        } else if (key === "comboio") {
+          tone(622, 0, 0.8, "sine", 0.13);
+          tone(740, 0, 0.8, "sine", 0.11);
+          noiseBurst(0, 0.7, 0.03, 500);
+        } else if (key === "bicicleta") {
+          [0, 0.3].forEach(function (t) {
+            tone(2093, t, 0.4, "sine", 0.13);
+            tone(2637, t, 0.3, "sine", 0.06);
+          });
+        } else if (key === "barco") {
+          tone(147, 0, 0.95, "triangle", 0.17);
+          tone(196, 0, 0.95, "triangle", 0.13);
+        } else if (key === "aviao") {
+          noiseBurst(0, 1.1, 0.14, 1600);
+          glide(220, 520, 0, 1.0, "sine", 0.05);
+        } else if (key === "tambor") {
+          [0, 0.26, 0.52, 0.78].forEach(function (t) {
+            glide(130, 55, t, 0.2, "sine", 0.24);
+            noiseBurst(t, 0.08, 0.06, 900);
+          });
+        } else if (key === "piano") {
+          [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, i * 0.17, 0.42, "triangle", 0.15); });
+        } else if (key === "trompete") {
+          [392, 523.25, 659.25].forEach(function (f, i) { tone(f, i * 0.24, 0.34, "sawtooth", 0.08); });
+        } else if (key === "guitarra") {
+          [329.63, 415.3, 493.88, 659.25].forEach(function (f, i) { tone(f, i * 0.13, 0.5, "sine", 0.16); });
+        }
+      }
+      function schedulePromptSound(delay) {
+        var token = ++state.soundToken;
+        var round = state.roundId;
+        var key = state.promptSoundKey;
+        setTimeout(function () {
+          if (token !== state.soundToken || round !== state.roundId) return;
+          if (key) playSourceSound(key);
+        }, delay);
+      }
+
       function speak(text) {
         if (!state.sound || !("speechSynthesis" in window)) return;
         try {
@@ -1002,6 +1314,8 @@
 
       function nextRound() {
         state.locked = false;
+        state.promptSoundKey = null;
+        state.soundToken++;
         $("gameOwl").classList.remove("celebrating");
         $("countStage").classList.add("hidden");
         $("memoryStage").classList.add("hidden");
@@ -1011,6 +1325,12 @@
         else if (state.game === "shapes") roundShapes();
         else if (state.game === "animals") roundAnimals();
         else if (state.game === "pairs") roundPairs();
+        else if (state.game === "letters") roundLetters();
+        else if (state.game === "sizes") roundSizes();
+        else if (state.game === "sounds") roundSounds();
+        else if (state.game === "foods") roundFoods();
+        else if (state.game === "emotions") roundEmotions();
+        else if (state.game === "vehicles") roundVehicles();
         else roundCount();
       }
 
@@ -1271,15 +1591,298 @@
         }
       }
 
+
+      function renderEmojiOptions(options, target, onCorrect) {
+        var box = $("options");
+        box.innerHTML = "";
+        options.forEach(function (item) {
+          var btn = document.createElement("button");
+          btn.className = "option emoji-opt";
+          btn.setAttribute("aria-label", item.name);
+          btn.textContent = item.emoji;
+          btn.addEventListener("click", function () {
+            handleAnswer(btn, item.name === target.name, item.name,
+              "É " + target.article + " " + target.name + "!", onCorrect);
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function roundLetters() {
+        var box = $("options");
+        box.innerHTML = "";
+        if (state.level === "hard") {
+          var targetWord;
+          do { targetWord = pick(LETTER_WORDS); } while (targetWord.letter === state.lastTargetKey);
+          state.lastTargetKey = targetWord.letter;
+          var wordOptions = shuffle([targetWord].concat(
+            sampleOthers(LETTER_WORDS, targetWord, optionCount() - 1, function (w) { return w.letter; })));
+          setPrompt('<span class="prompt-emoji" aria-hidden="true">' + targetWord.emoji + '</span> Com que letra começa <span class="target-word" style="color:#0077b6">' + targetWord.word + '</span>?',
+                    "Com que letra começa " + targetWord.word + "?");
+          wordOptions.forEach(function (item, idx) {
+            var btn = document.createElement("button");
+            btn.className = "option letter-opt";
+            btn.style.color = NUMBER_COLORS[idx % NUMBER_COLORS.length];
+            btn.setAttribute("aria-label", "Letra " + item.letter);
+            btn.textContent = item.letter;
+            btn.addEventListener("click", function () {
+              handleAnswer(btn, item.letter === targetWord.letter, item.letter,
+                targetWord.letter + " de " + targetWord.word + "!");
+            });
+            box.appendChild(btn);
+          });
+        } else {
+          var target;
+          do { target = pick(LETTERS_EASY); } while (target === state.lastTargetKey);
+          state.lastTargetKey = target;
+          var options = shuffle([target].concat(
+            sampleOthers(LETTERS_EASY, target, optionCount() - 1, function (l) { return l; })));
+          setPrompt('Onde está a letra <span class="target-word" style="color:#0077b6">' + target + '</span>?',
+                    "Onde está a letra " + target + "?");
+          options.forEach(function (letter, idx) {
+            var btn = document.createElement("button");
+            btn.className = "option letter-opt";
+            btn.style.color = NUMBER_COLORS[idx % NUMBER_COLORS.length];
+            btn.setAttribute("aria-label", "Letra " + letter);
+            btn.textContent = letter;
+            btn.addEventListener("click", function () {
+              handleAnswer(btn, letter === target, letter, "É a letra " + target + "!");
+            });
+            box.appendChild(btn);
+          });
+        }
+      }
+
+      var SIZE_BIG_ITEMS = [
+        { shape: "balloon", name: "balão",   article: "no",  article2: "o" },
+        { shape: "star",    name: "estrela", article: "na",  article2: "a" },
+        { shape: "apple",   name: "maçã",    article: "na",  article2: "a" },
+        { shape: "heart",   name: "coração", article: "no",  article2: "o" }
+      ];
+      var SIZE_BIG_COLORS = ["#e63946", "#ffb703", "#2a9d5c", "#ff70a6"];
+      function treeSVG(heightPct) {
+        return '<svg viewBox="0 0 100 140" style="height:' + heightPct + '%;width:auto" aria-hidden="true">' +
+          '<rect x="43" y="94" width="14" height="42" rx="5" fill="#8a5a2b"/>' +
+          '<circle cx="50" cy="46" r="36" fill="#2a9d5c"/>' +
+          '<circle cx="27" cy="70" r="24" fill="#38b26a"/>' +
+          '<circle cx="73" cy="70" r="24" fill="#1f8a4c"/>' +
+          '<circle cx="38" cy="42" r="5" fill="#e63946"/>' +
+          '<circle cx="62" cy="58" r="5" fill="#e63946"/>' +
+          '<circle cx="50" cy="76" r="5" fill="#ffb703"/>' +
+          '</svg>';
+      }
+      function pencilSVG(widthPct) {
+        return '<svg viewBox="0 0 220 44" style="width:' + widthPct + '%;height:auto" aria-hidden="true">' +
+          '<rect x="4" y="10" width="22" height="24" rx="6" fill="#ff70a6"/>' +
+          '<rect x="26" y="10" width="11" height="24" fill="#8d99ae"/>' +
+          '<rect x="37" y="10" width="139" height="24" fill="#ffb703"/>' +
+          '<rect x="37" y="10" width="139" height="8" fill="#ffd60a"/>' +
+          '<path d="M176 10 L214 22 L176 34 Z" fill="#f1d3a6"/>' +
+          '<path d="M199 16.5 L214 22 L199 27.5 Z" fill="#22304a"/>' +
+          '</svg>';
+      }
+      function roundSizes() {
+        var hard = state.level === "hard";
+        var type, big, item, key;
+        do {
+          type = hard ? pick(["grande", "alto", "comprido"]) : "grande";
+          big = Math.random() < 0.5;
+          item = type === "grande" ? pick(SIZE_BIG_ITEMS) : null;
+          key = "sizes-" + type + "-" + (big ? "big" : "small") + "-" + (item ? item.name : "");
+        } while (key === state.lastTargetKey);
+        state.lastTargetKey = key;
+
+        var noun, article, article2, adjective;
+        if (type === "grande") {
+          noun = item.name; article = item.article; article2 = item.article2;
+          adjective = hard ? (big ? "maior" : "menor") : (big ? "grande" : "pequeno");
+          if (!hard && !big && article2 === "a") adjective = "pequena";
+        } else if (type === "alto") {
+          noun = "árvore"; article = "na"; article2 = "a";
+          adjective = hard ? (big ? "mais alta" : "mais baixa") : (big ? "alta" : "baixa");
+        } else {
+          noun = "lápis"; article = "no"; article2 = "o";
+          adjective = hard ? (big ? "mais comprido" : "mais curto") : (big ? "comprido" : "curto");
+        }
+        setPrompt('Toca ' + article + ' <span class="target-word" style="color:#1b6a4a">' + noun + " " + adjective + '</span>!',
+                  "Toca " + article + " " + noun + " " + adjective + "!");
+
+        /* Fácil: um bem diferente dos outros quatro (grande/pequeno).
+           Difícil: cinco tamanhos seguidos, ganha o extremo pedido. */
+        var entries = [];
+        var i;
+        if (hard) {
+          [0.42, 0.58, 0.72, 0.86, 1].forEach(function (v) {
+            entries.push({ value: v, isTarget: big ? v === 1 : v === 0.42 });
+          });
+        } else {
+          entries.push({ value: big ? 1 : 0.42, isTarget: true });
+          for (i = 0; i < optionCount() - 1; i++) {
+            entries.push({ value: big ? 0.48 + Math.random() * 0.1 : 0.88 + Math.random() * 0.1, isTarget: false });
+          }
+        }
+        entries = shuffle(entries);
+        var color = type === "grande" ? pick(SIZE_BIG_COLORS) : null;
+
+        var box = $("options");
+        box.innerHTML = "";
+        entries.forEach(function (entry) {
+          var btn = document.createElement("button");
+          btn.className = "option size-opt";
+          btn.setAttribute("aria-label", noun);
+          var inner;
+          if (type === "grande") {
+            inner = '<span class="size-inner"><span class="size-shape" style="width:' +
+              Math.round(26 + entry.value * 68) + '%">' + shapeSVG(item.shape, color, true) + "</span></span>";
+          } else if (type === "alto") {
+            inner = '<span class="size-inner bottom">' + treeSVG(Math.round(34 + entry.value * 64)) + "</span>";
+          } else {
+            inner = '<span class="size-inner">' + pencilSVG(Math.round(30 + entry.value * 68)) + "</span>";
+          }
+          btn.innerHTML = inner;
+          btn.addEventListener("click", function () {
+            handleAnswer(btn, entry.isTarget, noun + " " + adjective,
+              "É " + article2 + " " + noun + " " + adjective + "!");
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function roundSounds() {
+        var target;
+        do { target = pick(SOUND_SOURCES); } while (target.key === state.lastTargetKey);
+        state.lastTargetKey = target.key;
+        /* Fácil: opções de famílias diferentes (animal/veículo/música).
+           Difícil: opções da mesma família do alvo. */
+        var others = SOUND_SOURCES.filter(function (x) { return x.key !== target.key; });
+        var preferred = others.filter(function (x) {
+          return state.level === "hard" ? x.cat === target.cat : x.cat !== target.cat;
+        });
+        var rest = others.filter(function (x) { return preferred.indexOf(x) === -1; });
+        var distractors = shuffle(preferred).concat(shuffle(rest)).slice(0, optionCount() - 1);
+        var options = shuffle([target].concat(distractors));
+
+        state.promptSoundKey = target.key;
+        setPrompt('Ouve o som! <span class="target-word" style="color:#b5179e">Quem faz este som?</span>',
+                  "Ouve o som! Quem faz este som?");
+        schedulePromptSound(1700);
+        renderEmojiOptions(options, target, function () {
+          var round = state.roundId;
+          setTimeout(function () {
+            if (round === state.roundId) playSourceSound(target.key);
+          }, 1300);
+        });
+      }
+
+      function roundFoods() {
+        var pool = state.level === "easy" ? FOODS.filter(function (f) { return f.fruit; }) : FOODS;
+        var target;
+        do { target = pick(pool); } while (target.name === state.lastTargetKey);
+        state.lastTargetKey = target.name;
+        var options = shuffle([target].concat(
+          sampleOthers(pool, target, optionCount() - 1, function (f) { return f.name; })));
+        setPrompt('Onde está ' + target.article + ' <span class="target-word" style="color:#d90429">' + target.name + '</span>?',
+                  "Onde está " + target.article + " " + target.name + "?");
+        renderEmojiOptions(options, target);
+      }
+
+      function emotionSVG(kind) {
+        var fill = kind === "assustada" ? "#ffe98a" : kind === "zangada" ? "#ffb703" : "#ffd93d";
+        var face = '<circle cx="60" cy="60" r="52" fill="' + fill + '" stroke="#e0a800" stroke-width="4"/>';
+        var cheeks = '<circle cx="30" cy="74" r="8" fill="#ffadad" opacity=".85"/>' +
+                     '<circle cx="90" cy="74" r="8" fill="#ffadad" opacity=".85"/>';
+        var eyes = "", mouth = "", extra = "";
+        if (kind === "feliz") {
+          eyes = '<circle cx="42" cy="52" r="5" fill="#22304a"/><circle cx="78" cy="52" r="5" fill="#22304a"/>';
+          mouth = '<path d="M38 70 Q60 96 82 70 Q60 82 38 70 Z" fill="#7a3b12"/>';
+        } else if (kind === "triste") {
+          eyes = '<path d="M32 42 L50 36" stroke="#22304a" stroke-width="4.4" stroke-linecap="round"/>' +
+                 '<path d="M88 42 L70 36" stroke="#22304a" stroke-width="4.4" stroke-linecap="round"/>' +
+                 '<circle cx="42" cy="54" r="5" fill="#22304a"/><circle cx="78" cy="54" r="5" fill="#22304a"/>';
+          mouth = '<path d="M40 92 Q60 74 80 92" stroke="#22304a" stroke-width="5" fill="none" stroke-linecap="round"/>';
+          extra = '<path d="M92 58 Q100 72 92 78 Q84 72 92 58 Z" fill="#3a86ff"/>';
+          cheeks = "";
+        } else if (kind === "zangada") {
+          eyes = '<path d="M30 38 L52 50" stroke="#22304a" stroke-width="5.4" stroke-linecap="round"/>' +
+                 '<path d="M90 38 L68 50" stroke="#22304a" stroke-width="5.4" stroke-linecap="round"/>' +
+                 '<circle cx="42" cy="60" r="5" fill="#22304a"/><circle cx="78" cy="60" r="5" fill="#22304a"/>';
+          mouth = '<path d="M42 94 Q60 80 78 94" stroke="#22304a" stroke-width="5" fill="none" stroke-linecap="round"/>';
+          cheeks = '<circle cx="28" cy="78" r="9" fill="#ff7b54" opacity=".9"/>' +
+                   '<circle cx="92" cy="78" r="9" fill="#ff7b54" opacity=".9"/>';
+        } else if (kind === "surpreendida") {
+          eyes = '<path d="M32 36 Q42 30 52 36" stroke="#22304a" stroke-width="4.4" fill="none" stroke-linecap="round"/>' +
+                 '<path d="M68 36 Q78 30 88 36" stroke="#22304a" stroke-width="4.4" fill="none" stroke-linecap="round"/>' +
+                 '<circle cx="42" cy="52" r="9" fill="#ffffff"/><circle cx="78" cy="52" r="9" fill="#ffffff"/>' +
+                 '<circle cx="42" cy="52" r="4.4" fill="#22304a"/><circle cx="78" cy="52" r="4.4" fill="#22304a"/>';
+          mouth = '<ellipse cx="60" cy="84" rx="10" ry="13" fill="#7a3b12"/>';
+        } else if (kind === "assustada") {
+          eyes = '<path d="M32 34 L50 42" stroke="#22304a" stroke-width="4.4" stroke-linecap="round"/>' +
+                 '<path d="M88 34 L70 42" stroke="#22304a" stroke-width="4.4" stroke-linecap="round"/>' +
+                 '<circle cx="42" cy="54" r="9" fill="#ffffff"/><circle cx="78" cy="54" r="9" fill="#ffffff"/>' +
+                 '<circle cx="42" cy="56" r="4" fill="#22304a"/><circle cx="78" cy="56" r="4" fill="#22304a"/>';
+          mouth = '<path d="M42 88 Q50 80 58 88 Q66 96 74 88" stroke="#22304a" stroke-width="4.6" fill="none" stroke-linecap="round"/>';
+          extra = '<path d="M98 30 Q105 42 98 47 Q91 42 98 30 Z" fill="#3a86ff"/>';
+          cheeks = "";
+        } else if (kind === "cansada") {
+          eyes = '<path d="M32 54 Q42 62 52 54" stroke="#22304a" stroke-width="4.6" fill="none" stroke-linecap="round"/>' +
+                 '<path d="M68 54 Q78 62 88 54" stroke="#22304a" stroke-width="4.6" fill="none" stroke-linecap="round"/>';
+          mouth = '<ellipse cx="60" cy="84" rx="9" ry="11" fill="#7a3b12"/>';
+          extra = '<text x="92" y="30" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#4361ee">Z</text>' +
+                  '<text x="104" y="16" font-family="Fredoka, sans-serif" font-weight="700" font-size="17" fill="#4361ee">z</text>';
+        } else { /* apaixonada */
+          eyes = '<path d="M42 60 C30 50 27 41 32 35 C37 30 42 34 42 39 C42 34 47 30 52 35 C57 41 54 50 42 60 Z" fill="#e63946"/>' +
+                 '<path d="M78 60 C66 50 63 41 68 35 C73 30 78 34 78 39 C78 34 83 30 88 35 C93 41 90 50 78 60 Z" fill="#e63946"/>';
+          mouth = '<path d="M42 74 Q60 90 78 74" stroke="#22304a" stroke-width="5" fill="none" stroke-linecap="round"/>';
+        }
+        return '<svg viewBox="0 0 120 120" aria-hidden="true">' + face + cheeks + eyes + mouth + extra + "</svg>";
+      }
+      function roundEmotions() {
+        var hard = state.level === "hard";
+        var pool = hard ? EMOTIONS_HARD_POOL : EMOTIONS_EASY_POOL;
+        var targets = hard ? EMOTIONS_HARD_POOL : EMOTIONS_EASY_TARGETS;
+        var target;
+        do { target = pick(targets); } while (target === state.lastTargetKey);
+        state.lastTargetKey = target;
+        var options = shuffle([target].concat(
+          sampleOthers(pool, target, optionCount() - 1, function (e) { return e; })));
+        setPrompt('Toca na cara <span class="target-word" style="color:#dc2f02">' + target + '</span>!',
+                  "Toca na cara " + target + "!");
+        var box = $("options");
+        box.innerHTML = "";
+        options.forEach(function (emotion) {
+          var btn = document.createElement("button");
+          btn.className = "option face-opt";
+          btn.setAttribute("aria-label", "Cara " + emotion);
+          btn.innerHTML = emotionSVG(emotion);
+          btn.addEventListener("click", function () {
+            handleAnswer(btn, emotion === target, emotion, "Está " + target + "!");
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function roundVehicles() {
+        var pool = state.level === "easy" ? VEHICLES_EASY : VEHICLES_EASY.concat(VEHICLES_HARD_EXTRA);
+        var target;
+        do { target = pick(pool); } while (target.name === state.lastTargetKey);
+        state.lastTargetKey = target.name;
+        var options = shuffle([target].concat(
+          sampleOthers(pool, target, optionCount() - 1, function (v) { return v.name; })));
+        setPrompt('Onde está ' + target.article + ' <span class="target-word" style="color:#4361ee">' + target.name + '</span>?',
+                  "Onde está " + target.article + " " + target.name + "?");
+        renderEmojiOptions(options, target);
+      }
+
       /* ---------------- answering ---------------- */
-      function handleAnswer(btn, isCorrect, spokenName) {
+      function handleAnswer(btn, isCorrect, spokenName, correctSpeech, onCorrect) {
         if (state.locked) return;
         ensureAudio();
         if (isCorrect) {
           state.locked = true;
+          state.soundToken++;
           btn.classList.add("correct");
           /* reveal the name under the correct picture */
-          if ((state.game === "colors" || state.game === "shapes" || state.game === "animals") && !btn.querySelector(".opt-label")) {
+          if ((state.game === "colors" || state.game === "shapes" || state.game === "animals" || state.game === "foods" || state.game === "vehicles" || state.game === "emotions" || state.game === "sounds") && !btn.querySelector(".opt-label")) {
             var label = document.createElement("span");
             label.className = "opt-label";
             label.textContent = spokenName;
@@ -1294,7 +1897,8 @@
           $("gameOwl").classList.add("celebrating");
           playCheer();
           confetti(46);
-          speak(praise);
+          speak(correctSpeech ? praise + " " + correctSpeech : praise);
+          if (onCorrect) onCorrect();
           var roundAtAnswer = state.roundId;
           setTimeout(function () {
             if (roundAtAnswer !== state.roundId) return;
@@ -1317,6 +1921,8 @@
           fb2.className = "feedback try";
           playWrong();
           speak(msg);
+          /* No jogo dos sons, repetir o som ajuda a tentar outra vez. */
+          if (state.game === "sounds" && state.promptSoundKey) schedulePromptSound(1500);
         }
       }
 
@@ -1337,6 +1943,7 @@
         ensureAudio();
         playPop();
         speak(state.promptSpeech);
+        if (state.game === "sounds" && state.promptSoundKey) schedulePromptSound(1700);
       });
       $("playAgainBtn").addEventListener("click", function () { startGame(state.game); });
       $("chooseGameBtn").addEventListener("click", showHome);
