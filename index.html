@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Doze mini-jogos para crianças de 3 anos: cores, números, contar, formas, animais, pares, letras, tamanhos, sons, frutas e comidas, emoções e veículos. Com voz em português, estrelas e confete — sem tempo limite e sem perder, só tentar outra vez." />
+    <meta name="description" content="Treze mini-jogos para crianças de 3 e 4 anos: cores, números, contar, formas, animais, pares, letras, tamanhos, sons, frutas e comidas, emoções, veículos e bandeiras. Com voz em português, estrelas e confete — sem tempo limite e sem perder, só tentar outra vez." />
     <!-- PWA: instalável no ecrã principal e jogável offline.
          O manifesto e os ícones vivem em assets/; o service worker
          é o sw.js na raiz do site, ao lado deste ficheiro. -->
@@ -195,6 +195,8 @@
       .card-foods { background: linear-gradient(160deg, #e5383b, #a4133c); }
       .card-emotions { background: linear-gradient(160deg, #f77f00, #dc2f02); }
       .card-vehicles { background: linear-gradient(160deg, #4361ee, #3a0ca3); }
+      /* Décimo terceiro cartão: centrado e mais largo na última linha. */
+      .card-flags { background: linear-gradient(160deg, #0e9594, #075e63); grid-column: 2 / span 2; }
 
       .level-row {
         margin: 28px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
@@ -335,6 +337,27 @@
       .size-inner svg { display: block; }
       .size-inner .size-shape { display: block; }
       .prompt-emoji { font-size: 1.15em; }
+      /* Bandeiras: cartões largos, bandeira grande e fácil de tocar. */
+      .option.flag-opt {
+        background: var(--bubble); box-shadow: 0 8px 0 var(--card-shadow);
+        width: clamp(96px, 27vw, 186px); height: auto; aspect-ratio: 1.42;
+        padding: 10px;
+      }
+      .flag-frame {
+        display: block; width: 100%; aspect-ratio: 3 / 2;
+        border-radius: 14px; overflow: hidden; background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(34, 48, 74, .18);
+      }
+      .flag-frame svg { width: 100%; height: 100%; display: block; }
+      .prompt-clue {
+        display: block; margin-top: 6px;
+        font-size: .6em; font-weight: 600; color: var(--ink-soft);
+      }
+      .clue-dot {
+        display: inline-block; width: .78em; height: .78em; border-radius: 50%;
+        margin-right: .28em; vertical-align: -.06em;
+        box-shadow: inset 0 0 0 2px rgba(34, 48, 74, .22);
+      }
 
       /* ---------- memory pairs ---------- */
       .memory-grid {
@@ -421,6 +444,7 @@
         .menu-card .art svg { height: 60px; }
         .menu-card .name { font-size: 1.45rem; }
         .menu-card .desc { font-size: .88rem; }
+        .card-flags { grid-column: 1 / -1; }
         .memory-grid { gap: 14px; }
         .owl-wrap { width: 118px; }
         .prompt-owl { width: 76px; }
@@ -685,6 +709,25 @@
               <span class="desc" style="display:block">Carro, avião, barco…</span>
             </span>
           </button>
+
+          <button class="menu-card card-flags" data-game="flags" aria-label="Jogar às bandeiras">
+            <span class="art" aria-hidden="true">
+              <svg viewBox="0 0 150 100">
+                <rect x="24" y="6" width="7" height="90" rx="3.5" fill="#ffffff"/>
+                <circle cx="27.5" cy="6" r="6" fill="#ffd60a"/>
+                <path d="M31 14 Q66 4 104 14 L104 56 Q66 46 31 56 Z" fill="#da291c"/>
+                <path d="M31 14 Q46 9.5 60 12 L60 51 Q46 48.5 31 56 Z" fill="#046a38"/>
+                <circle cx="60" cy="31.5" r="11" fill="#ffe600"/>
+                <path d="M54 24 h12 v10 q0 7 -6 9 q-6 -2 -6 -9 Z" fill="#da291c"/>
+                <path d="M112 30 Q128 24 142 30 L142 56 Q128 50 112 56 Z" fill="#3a86ff"/>
+                <path d="M112 38.5 Q128 32.5 142 38.5 L142 47.5 Q128 41.5 112 47.5 Z" fill="#ffd60a"/>
+              </svg>
+            </span>
+            <span>
+              <span class="name">Bandeiras</span>
+              <span class="desc" style="display:block">Onde está a bandeira de Portugal?</span>
+            </span>
+          </button>
         </div>
 
         <div class="level-row">
@@ -695,7 +738,7 @@
           </div>
           <button class="change-name-btn" id="changeNameBtn" type="button">Mudar nome</button>
         </div>
-        <p class="parent-note">Os jogos de escolha têm sempre 5 opções. Fácil: números de 1 a 5, letras, grande/pequeno, sons, frutas, emoções, veículos e 2 pares. Mais difícil: números até 10, letras com palavras, comparações (maior, mais alto, mais comprido), sons da mesma família, mais comidas, emoções e veículos, e 3 pares. Sem tempo limite e sem perder — só tentar outra vez.</p>
+        <p class="parent-note">Os jogos de escolha têm sempre 5 opções. Fácil: números de 1 a 5, letras, grande/pequeno, sons, frutas, emoções, veículos, 2 pares e bandeiras de 8 países bem diferentes, com uma pista das cores («Tem verde e vermelho»). Mais difícil: números até 10, letras com palavras, comparações (maior, mais alto, mais comprido), sons da mesma família, mais comidas, emoções e veículos, 3 pares e mais bandeiras, parecidas umas com as outras e sem pista. Sem tempo limite e sem perder — só tentar outra vez.</p>
 
         <div class="install-card hidden" id="installCard">
           <p id="installText">Instala o jogo no telemóvel ou tablet para abrir como uma app, mesmo sem internet.</p>
@@ -866,6 +909,38 @@
         { name: "ambulância", article: "a", emoji: "🚑" },
         { name: "táxi",       article: "o", emoji: "🚕" },
         { name: "foguete",    article: "o", emoji: "🚀" }
+      ];
+      /* Bandeiras: no fácil são 8 países conhecidos e bem diferentes,
+         com uma pista das cores para quem ainda não as conhece — uma
+         criança de 4 anos consegue chegar lá pelas cores. No difícil
+         entram mais países, sem pista e com bandeiras parecidas
+         (mesma família: riscas verticais, horizontais, cruz…). */
+      var FLAGS_EASY = [
+        { key: "portugal",    name: "Portugal",    prep: "de Portugal",    family: "vertical",   colors: ["verde", "vermelho"],            clue: "verde e vermelho",            clueHex: ["#046a38", "#da291c"] },
+        { key: "espanha",     name: "Espanha",     prep: "de Espanha",     family: "horizontal", colors: ["vermelho", "amarelo"],          clue: "vermelho e amarelo",          clueHex: ["#aa151b", "#f1bf00"] },
+        { key: "franca",      name: "França",      prep: "de França",      family: "vertical",   colors: ["azul", "branco", "vermelho"],   clue: "azul, branco e vermelho",     clueHex: ["#0055a4", "#ffffff", "#ef4135"] },
+        { key: "alemanha",    name: "Alemanha",    prep: "da Alemanha",    family: "horizontal", colors: ["preto", "vermelho", "amarelo"], clue: "preto, vermelho e amarelo",   clueHex: ["#222222", "#dd0000", "#ffce00"] },
+        { key: "italia",      name: "Itália",      prep: "de Itália",      family: "vertical",   colors: ["verde", "branco", "vermelho"],  clue: "verde, branco e vermelho",    clueHex: ["#009246", "#ffffff", "#ce2b37"] },
+        { key: "reino-unido", name: "Reino Unido", prep: "do Reino Unido", family: "cruz",       colors: ["azul", "branco", "vermelho"],   clue: "azul, branco e vermelho",     clueHex: ["#012169", "#ffffff", "#c8102e"] },
+        { key: "brasil",      name: "Brasil",      prep: "do Brasil",      family: "losango",    colors: ["verde", "amarelo", "azul"],     clue: "verde, amarelo e azul",       clueHex: ["#009c3b", "#ffdf00", "#002776"] },
+        { key: "japao",       name: "Japão",       prep: "do Japão",       family: "circulo",    colors: ["branco", "vermelho"],           clue: "branco e um círculo vermelho", clueHex: ["#ffffff", "#bc002d"] }
+      ];
+      var FLAGS_HARD_EXTRA = [
+        { key: "belgica",       name: "Bélgica",       prep: "da Bélgica",       family: "vertical",   colors: ["preto", "amarelo", "vermelho"] },
+        { key: "paises-baixos", name: "Países Baixos", prep: "dos Países Baixos", family: "horizontal", colors: ["vermelho", "branco", "azul"] },
+        { key: "irlanda",       name: "Irlanda",       prep: "da Irlanda",       family: "vertical",   colors: ["verde", "branco", "laranja"] },
+        { key: "suecia",        name: "Suécia",        prep: "da Suécia",        family: "cruz",       colors: ["azul", "amarelo"] },
+        { key: "grecia",        name: "Grécia",        prep: "da Grécia",        family: "riscas",     colors: ["azul", "branco"] },
+        { key: "canada",        name: "Canadá",        prep: "do Canadá",        family: "vertical",   colors: ["vermelho", "branco"] },
+        { key: "eua",           name: "Estados Unidos", prep: "dos Estados Unidos", family: "riscas",   colors: ["vermelho", "branco", "azul"] },
+        { key: "argentina",     name: "Argentina",     prep: "da Argentina",     family: "horizontal", colors: ["azul", "branco", "amarelo"] },
+        { key: "angola",        name: "Angola",        prep: "de Angola",        family: "horizontal", colors: ["vermelho", "preto", "amarelo"] },
+        { key: "cabo-verde",    name: "Cabo Verde",    prep: "de Cabo Verde",    family: "riscas",     colors: ["azul", "branco", "amarelo", "vermelho"] },
+        { key: "suica",         name: "Suíça",         prep: "da Suíça",         family: "cruz",       colors: ["vermelho", "branco"] },
+        { key: "dinamarca",     name: "Dinamarca",     prep: "da Dinamarca",     family: "cruz",       colors: ["vermelho", "branco"] },
+        { key: "noruega",       name: "Noruega",       prep: "da Noruega",       family: "cruz",       colors: ["vermelho", "branco", "azul"] },
+        { key: "ucrania",       name: "Ucrânia",       prep: "da Ucrânia",       family: "horizontal", colors: ["azul", "amarelo"] },
+        { key: "polonia",       name: "Polónia",       prep: "da Polónia",       family: "horizontal", colors: ["branco", "vermelho"] }
       ];
       /* No fácil os alvos são as quatro emoções pedidas (feliz, triste,
          zangada, surpreendida); a assustada entra como opção extra para
@@ -1331,6 +1406,7 @@
         else if (state.game === "foods") roundFoods();
         else if (state.game === "emotions") roundEmotions();
         else if (state.game === "vehicles") roundVehicles();
+        else if (state.game === "flags") roundFlags();
         else roundCount();
       }
 
@@ -1873,6 +1949,196 @@
         renderEmojiOptions(options, target);
       }
 
+      /* Bandeiras desenhadas aqui em SVG (sem emojis, que em alguns
+         sistemas aparecem só como letras). Versões simples e fiéis:
+         riscas, cruzes e símbolos grandes, fáceis de reconhecer. */
+      function flagSVG(key) {
+        var inner = "";
+        var i, x, y;
+        if (key === "portugal") {
+          inner = '<rect width="60" height="100" fill="#046a38"/>' +
+                  '<rect x="60" width="90" height="100" fill="#da291c"/>' +
+                  '<circle cx="60" cy="50" r="19" fill="#ffe600"/>' +
+                  '<circle cx="60" cy="50" r="19" fill="none" stroke="#d9b400" stroke-width="2.4"/>' +
+                  '<path d="M50 38 h20 v15 q0 11 -10 14 q-10 -3 -10 -14 Z" fill="#da291c"/>' +
+                  '<path d="M54.5 42.5 h11 v10 q0 7 -5.5 9 q-5.5 -2 -5.5 -9 Z" fill="#ffffff"/>' +
+                  '<circle cx="60" cy="47" r="2.2" fill="#002776"/><circle cx="55.5" cy="52" r="2.2" fill="#002776"/>' +
+                  '<circle cx="64.5" cy="52" r="2.2" fill="#002776"/><circle cx="60" cy="57" r="2.2" fill="#002776"/>';
+        } else if (key === "espanha") {
+          inner = '<rect width="150" height="100" fill="#f1bf00"/>' +
+                  '<rect width="150" height="25" fill="#aa151b"/>' +
+                  '<rect y="75" width="150" height="25" fill="#aa151b"/>' +
+                  '<path d="M46 38 h18 v16 q0 10 -9 13 q-9 -3 -9 -13 Z" fill="#aa151b"/>' +
+                  '<path d="M50 42 h10 v11 q0 6 -5 8 q-5 -2 -5 -8 Z" fill="#f1bf00"/>';
+        } else if (key === "franca") {
+          inner = '<rect width="50" height="100" fill="#0055a4"/>' +
+                  '<rect x="50" width="50" height="100" fill="#ffffff"/>' +
+                  '<rect x="100" width="50" height="100" fill="#ef4135"/>';
+        } else if (key === "alemanha") {
+          inner = '<rect width="150" height="34" fill="#222222"/>' +
+                  '<rect y="34" width="150" height="33" fill="#dd0000"/>' +
+                  '<rect y="67" width="150" height="33" fill="#ffce00"/>';
+        } else if (key === "italia") {
+          inner = '<rect width="50" height="100" fill="#009246"/>' +
+                  '<rect x="50" width="50" height="100" fill="#ffffff"/>' +
+                  '<rect x="100" width="50" height="100" fill="#ce2b37"/>';
+        } else if (key === "reino-unido") {
+          inner = '<rect width="150" height="100" fill="#012169"/>' +
+                  '<path d="M0 0 L150 100 M150 0 L0 100" stroke="#ffffff" stroke-width="20"/>' +
+                  '<path d="M0 0 L150 100 M150 0 L0 100" stroke="#c8102e" stroke-width="7"/>' +
+                  '<rect x="60" width="30" height="100" fill="#ffffff"/>' +
+                  '<rect y="35" width="150" height="30" fill="#ffffff"/>' +
+                  '<rect x="66" width="18" height="100" fill="#c8102e"/>' +
+                  '<rect y="41" width="150" height="18" fill="#c8102e"/>';
+        } else if (key === "brasil") {
+          inner = '<rect width="150" height="100" fill="#009c3b"/>' +
+                  '<path d="M75 9 L141 50 L75 91 L9 50 Z" fill="#ffdf00"/>' +
+                  '<circle cx="75" cy="50" r="21" fill="#002776"/>' +
+                  '<path d="M55 43 Q75 55 95 40 L96 47 Q76 62 56 50 Z" fill="#ffffff"/>' +
+                  '<circle cx="66" cy="60" r="1.9" fill="#ffffff"/><circle cx="76" cy="64" r="1.9" fill="#ffffff"/>' +
+                  '<circle cx="85" cy="58" r="1.9" fill="#ffffff"/><circle cx="71" cy="54" r="1.9" fill="#ffffff"/>';
+        } else if (key === "japao") {
+          inner = '<rect width="150" height="100" fill="#ffffff"/>' +
+                  '<circle cx="75" cy="50" r="20" fill="#bc002d"/>';
+        } else if (key === "belgica") {
+          inner = '<rect width="50" height="100" fill="#222222"/>' +
+                  '<rect x="50" width="50" height="100" fill="#fdda24"/>' +
+                  '<rect x="100" width="50" height="100" fill="#ef3340"/>';
+        } else if (key === "paises-baixos") {
+          inner = '<rect width="150" height="34" fill="#ae1c28"/>' +
+                  '<rect y="34" width="150" height="33" fill="#ffffff"/>' +
+                  '<rect y="67" width="150" height="33" fill="#21468b"/>';
+        } else if (key === "irlanda") {
+          inner = '<rect width="50" height="100" fill="#169b62"/>' +
+                  '<rect x="50" width="50" height="100" fill="#ffffff"/>' +
+                  '<rect x="100" width="50" height="100" fill="#ff883e"/>';
+        } else if (key === "suecia") {
+          inner = '<rect width="150" height="100" fill="#006aa7"/>' +
+                  '<rect x="42" width="18" height="100" fill="#fecc00"/>' +
+                  '<rect y="41" width="150" height="18" fill="#fecc00"/>';
+        } else if (key === "grecia") {
+          for (i = 0; i < 9; i++) {
+            inner += '<rect y="' + (i * 100 / 9).toFixed(1) + '" width="150" height="' + (100 / 9 + 0.5).toFixed(1) +
+                     '" fill="' + (i % 2 === 0 ? "#0d5eaf" : "#ffffff") + '"/>';
+          }
+          inner += '<rect width="56" height="56" fill="#0d5eaf"/>' +
+                   '<rect x="22" width="12" height="56" fill="#ffffff"/>' +
+                   '<rect y="22" width="56" height="12" fill="#ffffff"/>';
+        } else if (key === "canada") {
+          inner = '<rect width="150" height="100" fill="#ffffff"/>' +
+                  '<rect width="38" height="100" fill="#d80621"/>' +
+                  '<rect x="112" width="38" height="100" fill="#d80621"/>' +
+                  '<path d="M75 26 L79.5 37 L87 31 L85 42 L93 40 L87.5 50 L95 52.5 L86.5 58.5 L89 69 L79.5 62.5 L79.5 76 L70.5 76 L70.5 62.5 L61 69 L63.5 58.5 L55 52.5 L62.5 50 L57 40 L65 42 L63 31 L70.5 37 Z" fill="#d80621"/>';
+        } else if (key === "eua") {
+          for (i = 0; i < 13; i++) {
+            inner += '<rect y="' + (i * 100 / 13).toFixed(1) + '" width="150" height="' + (100 / 13 + 0.5).toFixed(1) +
+                     '" fill="' + (i % 2 === 0 ? "#b22234" : "#ffffff") + '"/>';
+          }
+          inner += '<rect width="62" height="54" fill="#3c3b6e"/>';
+          for (y = 0; y < 4; y++) {
+            for (x = 0; x < 5; x++) {
+              inner += '<circle cx="' + (8 + x * 11.5) + '" cy="' + (9 + y * 12) + '" r="2.6" fill="#ffffff"/>';
+            }
+          }
+        } else if (key === "argentina") {
+          inner = '<rect width="150" height="34" fill="#74acdf"/>' +
+                  '<rect y="34" width="150" height="33" fill="#ffffff"/>' +
+                  '<rect y="67" width="150" height="33" fill="#74acdf"/>' +
+                  '<g stroke="#f6b40e" stroke-width="3.4" stroke-linecap="round">' +
+                  '<path d="M75 32 v-7 M75 68 v7 M57 50 h-7 M93 50 h7 M62 37 l-5 -5 M88 37 l5 -5 M62 63 l-5 5 M88 63 l5 5"/></g>' +
+                  '<circle cx="75" cy="50" r="11" fill="#f6b40e"/>' +
+                  '<circle cx="71" cy="48" r="1.7" fill="#8a5a00"/><circle cx="79" cy="48" r="1.7" fill="#8a5a00"/>' +
+                  '<path d="M70 54 Q75 58 80 54" stroke="#8a5a00" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+        } else if (key === "angola") {
+          inner = '<rect width="150" height="50" fill="#cc092f"/>' +
+                  '<rect y="50" width="150" height="50" fill="#222222"/>' +
+                  '<path d="M54 66 A23 23 0 0 1 96 66" fill="none" stroke="#f7d116" stroke-width="5"/>' +
+                  '<path d="M75 34 L79.5 45.5 L91.5 45.8 L82 53 L85.2 64.5 L75 57.8 L64.8 64.5 L68 53 L58.5 45.8 L70.5 45.5 Z" fill="#f7d116"/>';
+        } else if (key === "cabo-verde") {
+          inner = '<rect width="150" height="100" fill="#003893"/>' +
+                  '<rect y="56" width="150" height="7" fill="#ffffff"/>' +
+                  '<rect y="63" width="150" height="7" fill="#f7d116"/>' +
+                  '<rect y="70" width="150" height="7" fill="#d21034"/>' +
+                  '<rect y="77" width="150" height="7" fill="#ffffff"/>';
+          for (i = 0; i < 10; i++) {
+            var a = (i * 36 - 90) * Math.PI / 180;
+            inner += '<circle cx="' + (42 + Math.cos(a) * 21).toFixed(1) + '" cy="' + (58 + Math.sin(a) * 21).toFixed(1) +
+                     '" r="3.4" fill="#f7d116"/>';
+          }
+        } else if (key === "suica") {
+          inner = '<rect width="150" height="100" fill="#da291c"/>' +
+                  '<rect x="65" y="18" width="20" height="64" fill="#ffffff"/>' +
+                  '<rect x="43" y="40" width="64" height="20" fill="#ffffff"/>';
+        } else if (key === "dinamarca") {
+          inner = '<rect width="150" height="100" fill="#c8102e"/>' +
+                  '<rect x="42" width="16" height="100" fill="#ffffff"/>' +
+                  '<rect y="42" width="150" height="16" fill="#ffffff"/>';
+        } else if (key === "noruega") {
+          inner = '<rect width="150" height="100" fill="#ba0c2f"/>' +
+                  '<rect x="38" width="26" height="100" fill="#ffffff"/>' +
+                  '<rect y="37" width="150" height="26" fill="#ffffff"/>' +
+                  '<rect x="44" width="14" height="100" fill="#00205b"/>' +
+                  '<rect y="43" width="150" height="14" fill="#00205b"/>';
+        } else if (key === "ucrania") {
+          inner = '<rect width="150" height="50" fill="#005bbb"/>' +
+                  '<rect y="50" width="150" height="50" fill="#ffd500"/>';
+        } else { /* polonia */
+          inner = '<rect width="150" height="50" fill="#ffffff"/>' +
+                  '<rect y="50" width="150" height="50" fill="#dc143c"/>';
+        }
+        return '<svg viewBox="0 0 150 100" aria-hidden="true">' + inner + "</svg>";
+      }
+
+      function flagSimilarity(a, b) {
+        var score = a.family === b.family ? 3 : 0;
+        a.colors.forEach(function (color) {
+          if (b.colors.indexOf(color) !== -1) score++;
+        });
+        return score;
+      }
+      function roundFlags() {
+        var hard = state.level === "hard";
+        var pool = hard ? FLAGS_EASY.concat(FLAGS_HARD_EXTRA) : FLAGS_EASY;
+        var target;
+        do { target = pick(pool); } while (target.key === state.lastTargetKey);
+        state.lastTargetKey = target.key;
+        /* Fácil: as outras bandeiras são as menos parecidas com o alvo.
+           Difícil: são as mais parecidas (Itália/Irlanda, França/Países
+           Baixos…), para obrigar a olhar bem. */
+        var others = shuffle(pool.filter(function (f) { return f.key !== target.key; }));
+        others.sort(function (a, b) {
+          var diff = flagSimilarity(target, a) - flagSimilarity(target, b);
+          return hard ? -diff : diff;
+        });
+        var options = shuffle([target].concat(others.slice(0, optionCount() - 1)));
+
+        if (hard) {
+          setPrompt('Onde está a bandeira <span class="target-word" style="color:#0b7a75">' + target.prep + '</span>?',
+                    "Onde está a bandeira " + target.prep + "?");
+        } else {
+          var dots = target.clueHex.map(function (hex) {
+            return '<span class="clue-dot" style="background:' + hex + '"></span>';
+          }).join("");
+          setPrompt('Onde está a bandeira <span class="target-word" style="color:#0b7a75">' + target.prep + '</span>?' +
+                    '<span class="prompt-clue">' + dots + "Tem " + target.clue + ".</span>",
+                    "Onde está a bandeira " + target.prep + "? Tem " + target.clue + ".");
+        }
+
+        var box = $("options");
+        box.innerHTML = "";
+        options.forEach(function (flag) {
+          var btn = document.createElement("button");
+          btn.className = "option flag-opt";
+          btn.setAttribute("aria-label", "Bandeira " + flag.prep);
+          btn.innerHTML = '<span class="flag-frame">' + flagSVG(flag.key) + "</span>";
+          btn.addEventListener("click", function () {
+            handleAnswer(btn, flag.key === target.key, flag.name,
+              "É a bandeira " + target.prep + "!");
+          });
+          box.appendChild(btn);
+        });
+      }
+
       /* ---------------- answering ---------------- */
       function handleAnswer(btn, isCorrect, spokenName, correctSpeech, onCorrect) {
         if (state.locked) return;
@@ -1882,7 +2148,7 @@
           state.soundToken++;
           btn.classList.add("correct");
           /* reveal the name under the correct picture */
-          if ((state.game === "colors" || state.game === "shapes" || state.game === "animals" || state.game === "foods" || state.game === "vehicles" || state.game === "emotions" || state.game === "sounds") && !btn.querySelector(".opt-label")) {
+          if ((state.game === "colors" || state.game === "shapes" || state.game === "animals" || state.game === "foods" || state.game === "vehicles" || state.game === "emotions" || state.game === "sounds" || state.game === "flags") && !btn.querySelector(".opt-label")) {
             var label = document.createElement("span");
             label.className = "opt-label";
             label.textContent = spokenName;
