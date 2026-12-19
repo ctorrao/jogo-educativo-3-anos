@@ -1,5 +1,5 @@
 // Service worker do jogo: guarda os ficheiros em cache para funcionar offline.
-const CACHE = "cores-e-numeros-v4";
+const CACHE = "cores-e-numeros-v5";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
